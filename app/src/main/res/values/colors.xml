@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper_bg">#FFFAF7F0</color>
+    <color name="rule_line">#FFE3DEC9</color>
+    <color name="brand_ink">#FF163A5F</color>
+    <color name="question_ink">#FF14181F</color>
+    <color name="answer_ink">#FF1B4F9C</color>
+    <color name="accent_budh">#FF1E7A56</color>
+    <color name="accent_cta">#FFC86428</color>
+    <color name="card_surface">#FFFFFFFF</color>
+</resources>

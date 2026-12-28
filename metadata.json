@@ -1,0 +1,6 @@
+{
+  "name": "Vidya Path",
+  "description": "Vidya Path — हिंदी मीडियम NCERT (कक्षा 5-12), BSEB/UPMSP/MPBSE आधिकारिक लिंक, Line-by-Line पाठ, अलग Formula नोट्स, 10 साल PYQ (2017-2026), मॉडल सेट, AI कंबाइंड गेस पेपर, टेस्ट व डाउट सॉल्वर।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
