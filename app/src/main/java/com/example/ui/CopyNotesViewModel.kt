@@ -204,11 +204,12 @@ class CopyNotesViewModel(application: Application) : AndroidViewModel(applicatio
     private val _payNumber = MutableStateFlow(initialPayNumber)
     val payNumber: StateFlow<String> = _payNumber.asStateFlow()
 
+    private val defaultOfficialAppLink = "https://ai.studio/apps/56d395cc-c6a8-41e5-b3ba-bccb190608a8"
     private val _officialAppLink = MutableStateFlow(
         prefs.getString("official_app_link", null)
             ?.trim()
             ?.takeIf { it.isNotBlank() && !it.contains("ais-pre-", ignoreCase = true) && !it.contains("run.app", ignoreCase = true) }
-            .orEmpty(),
+            ?: defaultOfficialAppLink,
     )
     val officialAppLink: StateFlow<String> = _officialAppLink.asStateFlow()
 
