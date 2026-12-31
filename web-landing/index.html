@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123763" />
+  <title>Vidya Path — कक्षा 5 से 12 हिंदी मीडियम NCERT व बोर्ड स्टडी ऐप</title>
+  <meta name="description" content="Vidya Path: कक्षा 5 से 12 तक हिंदी मीडियम NCERT, Bihar Board (BSEB), UP Board (UPMSP) और MP Board (MPBSE) के Handwritten नोट्स, 10 साल PYQ, मॉडल सेट, गेस पेपर और AI डाउट सॉल्वर।" />
+
+  <!-- WhatsApp, YouTube, Telegram & Google Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vidya Path — कक्षा 5–12 हिंदी मीडियम स्टडी ऐप" />
+  <meta property="og:description" content="NCERT, BSEB, UPMSP, MPBSE के Handwritten नोट्स, फ़ॉर्मूला नोट्स, 10 साल PYQ, गेस पेपर और AI डाउट सॉल्वर — एक ही ऐप में।" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vidya Path — हिंदी मीडियम NCERT व बोर्ड ऐप" />
+  <meta name="twitter:description" content="कक्षा 5 से 12 • BSEB, UPMSP, MPBSE • Handwritten PDF व AI डाउट सॉल्वर" />
+
+  <style>
+    :root {
+      --bg-yellow: #FFFCEB;
+      --soft-yellow: #FFF3C4;
+      --yellow-border: #E7D388;
+      --deep-blue: #123763;
+      --blue-mid: #1E4F8A;
+      --soft-blue: #EAF1FA;
+      --white: #FFFFFF;
+      --text-dark: #142130;
+      --text-muted: #546375;
+      --green: #1E7A56;
+      --green-soft: #E7F4EE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg-yellow) 0%, #FFF7D6 50%, var(--white) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 18px 14px 36px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-pill {
+      align-self: center;
+      background: var(--white);
+      border: 1px solid var(--yellow-border);
+      color: var(--deep-blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--deep-blue), var(--blue-mid));
+      color: var(--white);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(18, 55, 99, 0.16);
+    }
+
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: var(--soft-yellow);
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      color: var(--soft-yellow);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      min-height: 48px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yellow {
+      background: var(--soft-yellow);
+      color: var(--deep-blue);
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--deep-blue);
+    }
+    .btn-blue {
+      background: var(--deep-blue);
+      color: var(--white);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--deep-blue);
+      border: 1.5px solid var(--deep-blue);
+    }
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--yellow-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 17px;
+      color: var(--deep-blue);
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      background: var(--bg-yellow);
+      border: 1px solid var(--yellow-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .tile.blue {
+      background: var(--soft-blue);
+      border-color: rgba(18, 55, 99, 0.2);
+    }
+    .tile strong {
+      display: block;
+      font-size: 14px;
+      color: var(--deep-blue);
+      margin-bottom: 2px;
+    }
+    .tile span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .upi-box {
+      background: var(--bg-yellow);
+      border: 1px solid var(--yellow-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .upi-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .upi-box strong {
+      color: var(--deep-blue);
+      font-size: 15px;
+    }
+
+    .copy-btn {
+      background: var(--white);
+      color: var(--deep-blue);
+      border: 1px solid var(--deep-blue);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .portal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      background: var(--soft-blue);
+      color: var(--deep-blue);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--deep-blue);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: none;
+      z-index: 99;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-pill">कक्षा 5 से 12 • हिंदी मीडियम • NCERT व बोर्ड ऐप</div>
+
+    <section class="hero">
+      <div class="logo-wrap" aria-hidden="true">🎓</div>
+      <h1>Vidya Path</h1>
+      <p>Bihar Board (BSEB) • UP Board (UPMSP) • MP Board (MPBSE)<br />Handwritten नोट्स, 10 साल PYQ, गेस पेपर और AI डाउट सॉल्वर</p>
+      <div class="btn-row">
+        <!-- Installed Android app ko seedhe kholne ke liye -->
+        <a class="btn btn-yellow" href="vidyapath://open">📲 Vidya Path ऐप खोलें (यदि इंस्टॉल है)</a>
+        <!-- Yahan apna GitHub Releases / Indus Appstore APK link paste karein -->
+        <a class="btn btn-white" id="apkLink" href="#download-guide">⬇️ Android APK डाउनलोड करें (फ़्री)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ऐप में क्या-क्या मिलता है?</h2>
+      <div class="grid-2">
+        <div class="tile">
+          <strong>Line-by-Line नोट्स</strong>
+          <span>अध्यायवार साफ़ हिंदी कॉपी नोट्स</span>
+        </div>
+        <div class="tile blue">
+          <strong>अलग फ़ॉर्मूला नोट्स</strong>
+          <span>रिवीज़न व PDF एक्सपोर्ट के साथ</span>
+        </div>
+        <div class="tile blue">
+          <strong>10 साल PYQ व गेस</strong>
+          <span>मॉडल सेट व कंबाइंड गेस पेपर</span>
+        </div>
+        <div class="tile">
+          <strong>AI डाउट सॉल्वर</strong>
+          <span>सरल हिंदी में तुरंत स्टेप-बाय-स्टेप हल</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="download-guide">
+      <h2>शेयर व डाउनलोड (WhatsApp • YouTube • Chrome)</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+        इस पेज को <strong>GitHub Pages / Netlify / Cloudflare Pages</strong> पर फ़्री अपलोड करें और अपना एक्सपोर्ट किया हुआ <strong>APK लिंक</strong> ऊपर के बटन में जोड़ें—फिर इसे WhatsApp, YouTube और Google Chrome में कहीं भी शेयर करें।
+      </p>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-green" type="button" onclick="shareOnWhatsApp()">💬 WhatsApp पर लिंक शेयर करें</button>
+        <button class="btn btn-outline" type="button" onclick="copyText(window.location.href, 'पेज लिंक कॉपी हो गया!')">🔗 Chrome / YouTube लिंक कॉपी करें</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>सालाना प्लान — सीधा UPI पेमेंट (0% गेटवे फ़ीस)</h2>
+      <p style="font-size:13px; color:var(--text-muted);">
+        कक्षा 5–9: <strong>₹99/साल</strong> • कक्षा 10–11: <strong>₹199/साल</strong> • कक्षा 12: <strong>₹299/साल</strong>
+      </p>
+      <div class="upi-box">
+        <div>
+          <small>UPI ID</small>
+          <strong>8271017597@airtel</strong>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyText('8271017597@airtel', 'UPI ID कॉपी हो गई!')">कॉपी करें</button>
+      </div>
+      <div class="upi-box">
+        <div>
+          <small>Pay / UPI मोबाइल नंबर</small>
+          <strong>8271017597</strong>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyText('8271017597', 'Pay Number कॉपी हो गया!')">कॉपी करें</button>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <a class="btn btn-blue" href="upi://pay?pa=8271017597@airtel&pn=Vidya%20Path%20NCERT&cu=INR">💳 UPI ऐप से भुगतान करें</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>आधिकारिक NCERT व बोर्ड पोर्टल</h2>
+      <div class="portal-list">
+        <a class="portal-link" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener"><span>NCERT Official Textbooks</span><span>↗</span></a>
+        <a class="portal-link" href="https://biharboardonline.bihar.gov.in" target="_blank" rel="noopener"><span>Bihar Board (BSEB)</span><span>↗</span></a>
+        <a class="portal-link" href="https://upmsp.edu.in" target="_blank" rel="noopener"><span>UP Board (UPMSP)</span><span>↗</span></a>
+        <a class="portal-link" href="https://www.mpbse.nic.in" target="_blank" rel="noopener"><span>MP Board (MPBSE)</span><span>↗</span></a>
+      </div>
+    </section>
+
+    <footer>© Vidya Path • शांत, सुरक्षित हिंदी मीडियम स्टडी ऐप</footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
+      } else {
+        showToast(text);
+      }
+    }
+
+    function shareOnWhatsApp() {
+      const msg = "Vidya Path — कक्षा 5 से 12 हिंदी मीडियम NCERT व बोर्ड स्टडी ऐप (Handwritten नोट्स, 10 साल PYQ, गेस पेपर और AI डाउट सॉल्वर): " + window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

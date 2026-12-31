@@ -37,7 +37,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -51,6 +54,7 @@ import com.example.data.model.PlanPricing
 import com.example.data.repository.NcertSeedCatalog
 import com.example.ui.CopyNotesViewModel
 import com.example.ui.components.UnlockChoiceDialog
+import com.example.ui.screens.AppLaunchPanelScreen
 import com.example.ui.screens.ChapterDetailScreen
 import com.example.ui.screens.GuessSheetScreen
 import com.example.ui.screens.HomeScreen
@@ -75,7 +79,7 @@ class MainActivity : ComponentActivity() {
         configureAppCheck(this, intent)
 
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.parseColor("#FAF7F0"), Color.parseColor("#FAF7F0")),
+            statusBarStyle = SystemBarStyle.light(Color.parseColor("#FFFCEB"), Color.parseColor("#FFFCEB")),
             navigationBarStyle = SystemBarStyle.light(Color.parseColor("#FFFFFF"), Color.parseColor("#FFFFFF")),
         )
 
@@ -123,6 +127,7 @@ private fun CopyNotesApp(vm: CopyNotesViewModel = viewModel()) {
     val supabaseConfig by vm.supabaseConfig.collectAsStateWithLifecycle()
     val upiId by vm.upiId.collectAsStateWithLifecycle()
     val payNumber by vm.payNumber.collectAsStateWithLifecycle()
+    val officialAppLink by vm.officialAppLink.collectAsStateWithLifecycle()
     val orderSeq by vm.orderSeq.collectAsStateWithLifecycle()
     val toastMessage by vm.toastMessage.collectAsStateWithLifecycle()
 
@@ -134,6 +139,8 @@ private fun CopyNotesApp(vm: CopyNotesViewModel = viewModel()) {
             vm.clearToast()
         }
     }
+
+    var showAppPanel by rememberSaveable { mutableStateOf(true) }
 
     // Wait briefly until local Room profile check completes
     if (!profileLoaded) {
@@ -147,6 +154,17 @@ private fun CopyNotesApp(vm: CopyNotesViewModel = viewModel()) {
     }
 
     val currentProfile = profile
+    if (showAppPanel) {
+        AppLaunchPanelScreen(
+            studyName = currentProfile?.studyName,
+            onOpenApp = { targetTab ->
+                vm.selectTab(targetTab)
+                showAppPanel = false
+            },
+        )
+        return
+    }
+
     if (currentProfile == null) {
         OnboardingScreen(
             onRegister = { phone, realName, studyName, board, classLevel, onError ->
@@ -345,6 +363,7 @@ private fun CopyNotesApp(vm: CopyNotesViewModel = viewModel()) {
                         subscription = subscription,
                         payments = payments,
                         upiOrder = vm.currentUpiOrder(),
+                        officialAppLink = officialAppLink,
                         aiJobs = aiJobs,
                         isRunningAutopilot = isRunningAutopilot,
                         supabaseConfig = supabaseConfig,
@@ -355,7 +374,7 @@ private fun CopyNotesApp(vm: CopyNotesViewModel = viewModel()) {
                         onToggleSyllabusEdition = { b, c -> vm.toggleSyllabusEdition(b, c) },
                         onRunNextJob = { vm.runNextAutopilotJob() },
                         onQueueJob = { type -> vm.queueAutopilotJob(type) },
-                        onSaveConfig = { u, num, url, key -> vm.saveExternalConfig(u, num, url, key) },
+                        onSaveConfig = { u, num, link, url, key -> vm.saveExternalConfig(u, num, link, url, key) },
                     )
                 }
             }

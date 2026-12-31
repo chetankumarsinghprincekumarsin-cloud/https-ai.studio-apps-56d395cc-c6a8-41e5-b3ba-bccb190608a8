@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -35,6 +36,8 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.Payment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.ReceiptLong
@@ -108,6 +111,7 @@ fun ProfileAndPlanScreen(
     subscription: SubscriptionEntity?,
     payments: List<UpiPaymentEntity>,
     upiOrder: UpiOrder,
+    officialAppLink: String,
     aiJobs: List<AiJobEntity>,
     isRunningAutopilot: Boolean,
     supabaseConfig: SupabaseConfig,
@@ -118,7 +122,7 @@ fun ProfileAndPlanScreen(
     onToggleSyllabusEdition: (Board, Int) -> Unit,
     onRunNextJob: () -> Unit,
     onQueueJob: (String) -> Unit,
-    onSaveConfig: (upiId: String, payNumber: String, sbUrl: String, sbAnon: String) -> Unit,
+    onSaveConfig: (upiId: String, payNumber: String, officialLink: String, sbUrl: String, sbAnon: String) -> Unit,
 ) {
     val context = LocalContext.current
     var realNameEdit by remember(profile.realName) { mutableStateOf(profile.realName) }
@@ -138,6 +142,7 @@ fun ProfileAndPlanScreen(
         mutableStateOf(if (isUpiConfigured) upiOrder.upiId else "")
     }
     var payNumberEdit by remember(upiOrder.payNumber) { mutableStateOf(upiOrder.payNumber) }
+    var officialLinkEdit by remember(officialAppLink) { mutableStateOf(officialAppLink) }
     var sbUrlEdit by remember(supabaseConfig.url) { mutableStateOf(supabaseConfig.url) }
     var sbAnonEdit by remember(supabaseConfig.anonKey) { mutableStateOf(supabaseConfig.anonKey) }
 
@@ -552,7 +557,8 @@ fun ProfileAndPlanScreen(
                             }
                             Button(
                                 onClick = {
-                                    val shareText = "मैं Vidya Path से NCERT, 10 साल PYQ, Formula नोट्स व AI गेस पेपर की तैयारी कर रहा हूँ। मेरा कोड ${profile.referralCode} उपयोग करें: https://vidyapath.in/r/${profile.referralCode}"
+                                    val linkPart = if (officialAppLink.isNotBlank()) " $officialAppLink" else ""
+                                    val shareText = "मैं Vidya Path से NCERT, 10 साल PYQ, Formula नोट्स व AI गेस पेपर की तैयारी कर रहा हूँ। मेरा कोड ${profile.referralCode} उपयोग करें।$linkPart"
                                     val intent = Intent(Intent.ACTION_SEND).apply {
                                         type = "text/plain"
                                         putExtra(Intent.EXTRA_TEXT, shareText)
@@ -610,6 +616,114 @@ fun ProfileAndPlanScreen(
                             color = if (referralStatus!!.first) AccentBudh else WrongInk,
                             style = MaterialTheme.typography.bodySmall,
                         )
+                    }
+                }
+            }
+
+            // Official App Link (1-tap Copy, Share & Open in Browser)
+            item {
+                val hasOfficialLink = officialAppLink.isNotBlank()
+                CopyCard(borderColor = BrandInk.copy(alpha = 0.25f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Rounded.Link, contentDescription = null, tint = BrandInk)
+                        Text("आधिकारिक Vidya Path लिंक (सेव व कॉपी)", style = MaterialTheme.typography.titleMedium, color = BrandInk)
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = if (hasOfficialLink) {
+                            "जब चाहें एक टैप में लिंक कॉपी व शेयर करें। भविष्य में Play Store पर पब्लिश होने पर एडमिन पैनल से यही लिंक बदल दें।"
+                        } else {
+                            "अभी आपका असली पब्लिक लिंक (GitHub Pages / Netlify / Indus Appstore / Play Store) जोड़ा नहीं गया है। एडमिन पैनल में अपना लिंक सेव करें।"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MutedInk,
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    if (hasOfficialLink) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = BgPaper,
+                            border = BorderStroke(1.dp, RuleLine),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    text = officialAppLink,
+                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = BrandInk,
+                                    maxLines = 2,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                IconButton(
+                                    onClick = {
+                                        copyToClipboard("Vidya Path Link", officialAppLink, "Vidya Path लिंक कॉपी हो गया!")
+                                    },
+                                    modifier = Modifier.testTag("copy_official_app_link_button"),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.ContentCopy,
+                                        contentDescription = "ऐप लिंक कॉपी करें",
+                                        tint = BrandInk,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = {
+                                    val intent = Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(
+                                            Intent.EXTRA_TEXT,
+                                            "Vidya Path — कक्षा 5 से 12 हिंदी मीडियम NCERT व बोर्ड स्टडी ऐप: $officialAppLink",
+                                        )
+                                    }
+                                    context.startActivity(Intent.createChooser(intent, "Vidya Path लिंक साझा करें"))
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandInk),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f).height(48.dp).testTag("share_official_app_link_button"),
+                            ) {
+                                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("शेयर करें", color = CardSurface, fontWeight = FontWeight.Bold)
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    try {
+                                        val safeUri = Uri.parse(officialAppLink)
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, safeUri))
+                                    } catch (e: Exception) {
+                                        Toast.makeText(context, "ब्राउज़र में लिंक नहीं खुल सका।", Toast.LENGTH_SHORT).show()
+                                    }
+                                },
+                                border = BorderStroke(1.dp, BrandInk),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f).height(48.dp).testTag("open_official_app_link_button"),
+                            ) {
+                                Icon(Icons.Rounded.OpenInBrowser, contentDescription = null, tint = BrandInk, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("खोलें", color = BrandInk, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = {
+                                showAdmin = true
+                                Toast.makeText(context, "नीचे एडमिन पैनल खुल गया है — वहाँ अपना असली ऐप लिंक पेस्ट करें।", Toast.LENGTH_SHORT).show()
+                            },
+                            border = BorderStroke(1.dp, BrandInk),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("add_official_app_link_button"),
+                        ) {
+                            Text("एडमिन पैनल में अपना लिंक जोड़ें", color = BrandInk, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
@@ -720,6 +834,17 @@ fun ProfileAndPlanScreen(
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
+                            value = officialLinkEdit,
+                            onValueChange = { officialLinkEdit = it.trim() },
+                            label = { Text("आधिकारिक ऐप / वेबसाइट / Play Store लिंक") },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                            singleLine = true,
+                            colors = tfColors,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth().testTag("admin_official_link_input"),
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        OutlinedTextField(
                             value = sbUrlEdit,
                             onValueChange = { sbUrlEdit = it },
                             label = { Text("Supabase URL (वैकल्पिक)") },
@@ -740,12 +865,12 @@ fun ProfileAndPlanScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Button(
-                            onClick = { onSaveConfig(upiIdEdit, payNumberEdit, sbUrlEdit, sbAnonEdit) },
+                            onClick = { onSaveConfig(upiIdEdit, payNumberEdit, officialLinkEdit, sbUrlEdit, sbAnonEdit) },
                             colors = ButtonDefaults.buttonColors(containerColor = BrandInk),
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth().height(48.dp).testTag("admin_save_payment_config_button"),
                         ) {
-                            Text("पेमेंट व सेटिंग्स सेव करें", color = CardSurface, fontWeight = FontWeight.Bold)
+                            Text("पेमेंट, लिंक व सेटिंग्स सेव करें", color = CardSurface, fontWeight = FontWeight.Bold)
                         }
 
                         Spacer(modifier = Modifier.height(14.dp))

@@ -204,6 +204,14 @@ class CopyNotesViewModel(application: Application) : AndroidViewModel(applicatio
     private val _payNumber = MutableStateFlow(initialPayNumber)
     val payNumber: StateFlow<String> = _payNumber.asStateFlow()
 
+    private val _officialAppLink = MutableStateFlow(
+        prefs.getString("official_app_link", null)
+            ?.trim()
+            ?.takeIf { it.isNotBlank() && !it.contains("ais-pre-", ignoreCase = true) && !it.contains("run.app", ignoreCase = true) }
+            .orEmpty(),
+    )
+    val officialAppLink: StateFlow<String> = _officialAppLink.asStateFlow()
+
     private val _supabaseConfig = MutableStateFlow(
         SupabaseConfig(
             url = prefs.getString("sb_url", "").orEmpty(),
@@ -917,9 +925,16 @@ class CopyNotesViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun saveExternalConfig(upiId: String, payNumber: String, supabaseUrl: String, supabaseAnon: String) {
+    fun saveExternalConfig(
+        upiId: String,
+        payNumber: String,
+        officialLink: String,
+        supabaseUrl: String,
+        supabaseAnon: String,
+    ) {
         val cleanUpi = upiId.trim().ifBlank { UpiPaymentHelper.DEFAULT_UPI_ID }
         val cleanPayNumber = payNumber.trim().filter { it.isDigit() }
+        val cleanLink = officialLink.trim()
         if (!UpiPaymentHelper.isValidUpiId(cleanUpi)) {
             showToast("कृपया सही UPI ID दर्ज करें (जैसे: name@ybl या name@okaxis)।")
             return
@@ -928,15 +943,21 @@ class CopyNotesViewModel(application: Application) : AndroidViewModel(applicatio
             showToast("कृपया 10 अंकों का सही Pay / UPI मोबाइल नंबर दर्ज करें।")
             return
         }
+        if (cleanLink.isNotEmpty() && !cleanLink.startsWith("https://", ignoreCase = true) && !cleanLink.startsWith("http://", ignoreCase = true)) {
+            showToast("आधिकारिक लिंक https:// या http:// से शुरू होना चाहिए।")
+            return
+        }
         _upiId.value = cleanUpi
         _payNumber.value = cleanPayNumber
+        _officialAppLink.value = cleanLink
         _supabaseConfig.value = SupabaseConfig(supabaseUrl.trim(), supabaseAnon.trim())
         prefs.edit()
             .putString("upi_id", cleanUpi)
             .putString("pay_number", cleanPayNumber)
+            .putString("official_app_link", cleanLink)
             .putString("sb_url", supabaseUrl.trim())
             .putString("sb_anon", supabaseAnon.trim())
             .apply()
-        showToast("पेमेंट (UPI ID / Pay Number) और सेटिंग्स सुरक्षित हो गईं।")
+        showToast("पेमेंट, आधिकारिक ऐप लिंक और सेटिंग्स सुरक्षित हो गईं।")
     }
 }
